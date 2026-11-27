@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIVIA · Manual interactivo</title>
+<meta name="description" content="Recorrido guiado de ALIVIA: pedir el consultorio, la aprobación, el equipo, el portal del paciente, el glifario, la historia clínica, las interacciones, el seguimiento y el dolor agudo.">
+<style>
+/* Manual interactivo de ALIVIA. Todo es de ejemplo: no toca la base ni la
+   app. Solo recuerda en este navegador en qué paso quedó. Nada avanza solo:
+   en cada paso se marca qué tocar, y al tocarlo se ve el efecto. */
+:root{
+  --bg:#f8f4f2; --bg2:#ffffff; --ink:#21161f; --mut:#7a6a76; --line:#ebe1e4; --soft:#f3ecee;
+  --ac:#9b2f5a; --ac2:#5b2f6e; --menta:#1d9e75; --rojo:#dc3545; --ambar:#d4920f; --azul:#3b82c4; --vio:#7c5cc4;
+  --grad:linear-gradient(135deg,#a8325f,#7e2a63 55%,#5b2f6e);
+  --sh:0 1px 2px rgba(60,20,40,.06),0 18px 40px -20px rgba(60,20,40,.35);
+  --res:cubic-bezier(.2,1.25,.35,1);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#130d12; --bg2:#201820; --ink:#f5eaf0; --mut:#a8949f; --line:#33262f; --soft:#2a1f28; --ac:#e2729c;}}
+:root[data-theme="dark"]{--bg:#130d12; --bg2:#201820; --ink:#f5eaf0; --mut:#a8949f; --line:#33262f; --soft:#2a1f28; --ac:#e2729c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{min-height:100vh;line-height:1.45;overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 0% -10%,rgba(229,139,176,.22),transparent 60%),
+    radial-gradient(800px 500px at 100% 100%,rgba(111,211,176,.18),transparent 60%);background-attachment:fixed}
+button{font-family:inherit;color:inherit;cursor:pointer}
+#app{max-width:1200px;margin:0 auto;padding:12px 16px 60px}
+.top{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;
+  background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);box-shadow:var(--sh)}
+.marca{display:flex;align-items:center;gap:9px;font-weight:800;min-width:0}
+.marca svg{width:30px;height:30px;flex:none;animation:latido 2.8s ease-in-out infinite}
+.marca b{display:block;font-size:.95rem;white-space:nowrap}
+.marca small{display:block;color:var(--mut);font-weight:600;font-size:.7rem;white-space:nowrap}
+.prog{flex:1;min-width:40px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8467c,#7c5cf0,#13b5a8);transition:width .5s var(--res)}
+.tb{border:1px solid var(--line);background:var(--soft);border-radius:11px;height:36px;min-width:36px;padding:0 10px;font-weight:700;font-size:.82rem;white-space:nowrap}
+.tb.pri{background:var(--grad);border-color:transparent;color:#fff}
+.cuerpo{display:grid;grid-template-columns:250px 1fr;gap:16px;margin-top:14px}
+.mapa{display:flex;flex-direction:column;gap:4px;align-self:start;position:sticky;top:70px}
+.cap{text-align:left;border:0;background:transparent;border-radius:12px;padding:8px 10px;font-size:.83rem;display:flex;gap:8px;align-items:center;color:var(--mut)}
+.cap i{font-style:normal;width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:.7rem;font-weight:800;background:var(--soft);color:var(--mut)}
+.cap.hecho i{background:var(--menta);color:#fff}
+.cap.on{background:var(--bg2);color:var(--ink);font-weight:700;box-shadow:var(--sh)}
+.cap.on i{background:var(--grad);color:#fff}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.relato{background:var(--bg2);border-radius:22px;padding:20px;box-shadow:var(--sh);animation:entra .45s var(--res)}
+.quien{display:inline-flex;gap:6px;align-items:center;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
+  padding:3px 10px;border-radius:999px;color:#fff;background:var(--q,var(--ac))}
+.relato h2{margin:10px 0 6px;font-size:1.35rem;letter-spacing:-.02em}
+.relato p{margin:0 0 10px;color:var(--mut)}
+.toca{display:flex;gap:9px;align-items:center;padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--ac) 10%,var(--bg2));
+  border:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent);font-weight:700;font-size:.9rem;margin:12px 0}
+.toca span{font-size:1.2rem;animation:dedo 1.3s ease-in-out infinite}
+.nav{display:flex;gap:8px;margin-top:6px}
+.nav button{flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:11px;font-weight:800}
+.nav .sig{background:var(--grad);border:0;color:#fff}
+.tel{width:330px;max-width:100%;border-radius:38px;background:#1b1418;padding:11px;box-shadow:0 30px 60px -25px rgba(60,20,40,.6);
+  position:sticky;top:76px}
+.pant{border-radius:28px;background:#f8f4f2;color:#21161f;min-height:600px;overflow:hidden;position:relative;font-size:13px}
+.pant .barra{display:flex;align-items:center;gap:6px;padding:12px 14px 8px;font-weight:800;font-size:12px}
+.pant .barra b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.08em}
+.pant .barra em{margin-left:auto;width:24px;height:24px;border-radius:8px;background:var(--grad);color:#fff;font-style:normal;display:grid;place-items:center;font-size:10px}
+.pc{padding:6px 12px 14px;animation:entra .4s var(--res)}
+.hero{border-radius:18px;padding:14px;color:#fff;background:var(--grad);margin-bottom:10px;position:relative;overflow:hidden}
+.hero small{opacity:.85;font-size:11px}
+.hero b{display:block;font-size:17px;margin:3px 0 8px;line-height:1.15}
+.chip{display:inline-block;font-size:10.5px;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 8px;margin:0 3px 3px 0}
+.btn{display:block;width:100%;border:0;border-radius:13px;padding:11px;font-weight:800;font-size:13px;margin-top:8px;background:var(--grad);color:#fff;text-align:center}
+.btn.suave{background:#fbecf2;color:#6d1f40}
+.btn.fina{background:#fff;color:#21161f;border:1px solid #ebe1e4}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tj{background:#fff;border-radius:14px;padding:10px;box-shadow:0 4px 12px -6px rgba(60,20,40,.2);position:relative}
+.tj .n{font-size:22px;font-weight:800;color:var(--c)}
+.tj b{display:block;font-size:12px}
+.tj i{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--c) 15%,transparent)}
+.campo{margin-bottom:7px}.campo label{display:block;font-size:10.5px;font-weight:700;color:#5c4c58;margin-bottom:3px}
+.campo div{background:#fff;border:1px solid #ebe1e4;border-radius:10px;padding:8px 10px;min-height:32px}
+.ok{color:#1d9e75}
+.tarjeta{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:0 4px 12px -6px rgba(60,20,40,.2)}
+.tarjeta .nota{color:#8f7f8b;font-size:11px}
+.pill{display:inline-block;font-size:10px;font-weight:800;border-radius:99px;padding:2px 8px;color:#fff;background:var(--c,#1d9e75)}
+.vent{border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 6px 16px -8px rgba(60,20,40,.3)}
+.vent header{display:flex;gap:8px;align-items:center;padding:10px 12px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 14%,#fff),#fff 70%);border-bottom:1px solid #ebe1e4;position:relative}
+.vent header i{width:26px;height:26px;border-radius:9px;background:var(--c);flex:none}
+.vent header b{font-size:13px;color:color-mix(in srgb,var(--c) 60%,#21161f)}
+.vent header small{display:block;font-size:10px;font-weight:800;color:var(--c)}
+.vent header .av{position:absolute;left:0;bottom:-1px;height:3px;background:var(--c);transition:width .6s var(--res)}
+.vent .cu{padding:10px 12px}
+.lomos{display:flex;gap:5px;margin-bottom:8px}.lomos span{writing-mode:vertical-rl;transform:rotate(180deg);background:#fff;border-radius:10px;padding:8px 4px;font-size:10px;font-weight:700;color:#5c4c58}
+.alarma{position:absolute;inset:0;background:rgba(30,8,14,.55);display:grid;place-items:center;padding:14px;animation:entra .3s ease}
+.alarma > div{background:#fff;border-radius:20px;padding:16px;text-align:center;box-shadow:0 0 0 4px #dc3545;animation:borde 1.3s ease-in-out infinite}
+.alarma .ex{width:46px;height:46px;border-radius:50%;background:#dc3545;color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center;margin:0 auto 6px;animation:latido 1.2s infinite}
+.glifo{border-radius:16px;padding:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--g) 14%,#fff),#fff 70%);border:1.5px solid color-mix(in srgb,var(--g) 35%,transparent)}
+.glifo .op{border:1.5px solid color-mix(in srgb,var(--g) 30%,#ebe1e4);border-radius:12px;padding:8px;margin-top:6px;background:#fff;font-weight:600}
+.glifo .op.on{background:var(--g);color:#fff}
+.puntos{display:flex;gap:5px;justify-content:center;margin:8px 0}.puntos i{width:9px;height:9px;border-radius:50%;border:2px solid var(--g);display:block}
+.puntos i.h{background:var(--g)}.puntos i.a{width:22px;border-radius:9px;background:var(--g)}
+.graf{height:90px;border-radius:12px;background:#fff;position:relative;overflow:hidden}
+.graf svg{width:100%;height:100%}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+.datos div{background:#fff;border-radius:10px;padding:6px;border:1px solid #ebe1e4}.datos small{display:block;font-size:9px;color:#8f7f8b;font-weight:800}.datos b{font-size:15px}
+.llena{position:relative;overflow:hidden;border-radius:14px;padding:10px 12px;background:#fdecee;border-left:4px solid #dc3545}
+.llena::before{content:'';position:absolute;inset:0;background:rgba(220,53,69,.25);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .2s linear}
+.llena > *{position:relative}
+.sol{display:flex;gap:4px;background:#f1ebe8;padding:3px;border-radius:12px;margin-bottom:6px}.sol span{flex:1;text-align:center;padding:6px;border-radius:9px;font-weight:700;font-size:11px}
+.sol span.on{background:#fff;color:#dc3545;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.paletas{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}.paletas span{border-radius:10px;padding:6px;background:#fff;border:1.5px solid #ebe1e4;font-size:10px;font-weight:700;text-align:center}
+.paletas span i{display:block;height:12px;border-radius:6px;margin-bottom:3px}
+.paletas span.on{border-color:var(--ac)}
+[data-t]{outline:3px solid transparent;transition:outline-color .2s}
+.foco{position:relative;outline:3px solid #e8467c !important;outline-offset:2px;animation:foco 1.2s ease-in-out infinite;cursor:pointer;border-radius:12px}
+@keyframes foco{50%{outline-color:rgba(232,70,124,.25)}}
+@keyframes entra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes latido{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.14)}20%{transform:scale(.97)}30%{transform:scale(1.08)}}
+@keyframes dedo{50%{transform:translateY(-4px)}}
+@keyframes borde{50%{box-shadow:0 0 0 10px rgba(220,53,69,.25)}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(80px);background:#1d9e75;color:#fff;font-weight:700;padding:10px 16px;border-radius:14px;transition:transform .35s var(--res);z-index:50}
+.toast.ver{transform:translateX(-50%)}
+@media (max-width:980px){.escena{grid-template-columns:1fr}.tel{position:static;margin:0 auto}}
+@media (max-width:760px){.cuerpo{grid-template-columns:1fr}.mapa{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .cap{flex:none}.cap span{display:none}.marca small{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="marca"><svg viewBox="10 14 80 74" aria-hidden="true"><path d="M50 82 C20 62 16 40 30 28 C40 20 50 28 50 36 C50 28 60 20 70 28 C84 40 80 62 50 82 Z" fill="none" stroke="#993556" stroke-width="7" stroke-linejoin="round"/><path d="M35 50 Q50 64 65 50" fill="none" stroke="#1D9E75" stroke-width="7" stroke-linecap="round"/></svg>
+      <div><b>Manual interactivo</b><small>ALIVIA · Medicina del Dolor</small></div></div>
+    <div class="prog" aria-hidden="true"><i id="barra"></i></div>
+    <button class="tb" id="tema" title="Claro u oscuro" aria-label="Cambiar entre claro y oscuro">◐</button>
+    <button class="tb pri" id="volver">← App</button>
+  </header>
+  <div class="cuerpo">
+    <nav class="mapa" id="mapa" aria-label="Capítulos"></nav>
+    <main class="escena">
+      <section class="relato" id="relato" aria-live="polite"></section>
+      <div class="tel"><div class="pant" id="pant"></div></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* =========================================================================
+   MANUAL INTERACTIVO · ALIVIA
+   PASOS es el recorrido. Cada paso: capitulo (cap), quien actua (q), titulo,
+   texto, la pantalla del telefono (ver), que tocar (t: texto del data-t) y
+   que cambia (hacer). El estado de un paso se arma "rebobinando" desde cero:
+   se puede saltar con el mapa sin que se desarme nada.
+   Todo es de ejemplo. Al sumar una funcion a ALIVIA, sumar aca su paso.
+   ========================================================================= */
+'use strict';
+const $ = s => document.querySelector(s);
+const ROL = {med:['Médico titular','#9b2f5a'], adm:['Administrador','#5b2f6e'], inv:['Médica invitada','#3b82c4'],
+             pac:['Paciente','#1d9e75'], sis:['ALIVIA','#d4920f']};
+
+function inicio(e) {
+  return '<div class="hero"><small>Viernes, 20 de noviembre</small><b>Buenas tardes,<br>Dr. Juan Gómez</b>' +
+    '<span class="chip">' + e.pacientes + ' pacientes</span><span class="chip">' + e.seg + ' en seguimiento</span>' +
+    (e.precargas ? '<span class="chip">1 cuestionario nuevo</span>' : '') + '</div>' +
+    '<div class="grid">' +
+    '<div class="tj" style="--c:#d4920f"' + (e.precargas ? ' data-t="precargados"' : '') + '><i></i><div class="n">' + e.precargas + '</div><b>Precargados</b></div>' +
+    '<div class="tj" style="--c:#9b2f5a" data-t="pacientes"><i></i><div class="n">' + e.pacientes + '</div><b>Pacientes</b></div>' +
+    '<div class="tj" style="--c:#1d9e75"><i></i><div class="n">' + e.seg + '</div><b>En seguimiento</b></div>' +
+    '<div class="tj" style="--c:#dc3545" data-t="agudo"><i></i><div class="n">0</div><b>Dolor agudo</b></div></div>';
+}
+
+const PASOS = [
+  {cap:'Bienvenida', q:'sis', titulo:'Esto es ALIVIA',
+   texto:'Una historia clínica de dolor para muchos consultorios. Cada médico tiene el suyo, con sus pacientes y su equipo, y nadie ve los de otro. Este manual recorre todo con un ejemplo. Nada de lo que toques acá cambia datos reales.',
+   ver:() => '<div class="pc" style="text-align:center;padding-top:80px"><svg viewBox="10 14 80 74" width="90"><path d="M50 82 C20 62 16 40 30 28 C40 20 50 28 50 36 C50 28 60 20 70 28 C84 40 80 62 50 82 Z" fill="none" stroke="#993556" stroke-width="6"/><path d="M35 50 Q50 64 65 50" fill="none" stroke="#1D9E75" stroke-width="6" stroke-linecap="round"/></svg><h2 style="letter-spacing:.12em;margin:8px 0 2px">ALIVIA</h2><div style="color:#8f7f8b">Medicina del Dolor</div><button class="btn" data-t="empezar" style="margin-top:30px">Empezar el recorrido</button></div>',
+   t:'empezar'},
+  {cap:'Pedir el consultorio', q:'med', titulo:'Un médico pide su consultorio',
+   texto:'En la entrada toca «Quiero mi propio consultorio» y completa su nombre, matrícula, el nombre del consultorio, ciudad y WhatsApp. Esos datos van al membrete de sus informes.',
+   ver:() => '<div class="pc"><div class="campo"><label>Nombre y apellido</label><div>Dr. Juan Gómez</div></div><div class="campo"><label>Matrícula</label><div>MN 1111</div></div><div class="campo"><label>Nombre del consultorio</label><div>Dolor Rosario</div></div><div class="campo"><label>Correo y contraseña</label><div>gomez@…  ••••••••</div></div><button class="btn" data-t="enviar">Enviar el pedido</button></div>',
+   t:'enviar', hacer:e => { e.pedido = 'pendiente'; }},
+  {cap:'Pedir el consultorio', q:'med', titulo:'El pedido queda en revisión',
+   texto:'La pantalla queda esperando, con un pulso animado. Cuando el administrador lo aprueba, se abre sola en su consultorio: no hay que volver a entrar.',
+   ver:() => '<div class="pc" style="text-align:center;padding-top:70px"><div style="width:64px;height:64px;border-radius:50%;margin:auto;background:var(--grad);box-shadow:0 0 0 12px rgba(155,47,90,.15)"></div><h3>Tu pedido está en revisión</h3><p style="color:#8f7f8b">Para Dolor Rosario</p></div>'},
+  {cap:'Aprobación', q:'adm', titulo:'El administrador lo aprueba',
+   texto:'Al administrador le llega un correo con cada pedido nuevo. Entra con su correo y contraseña y en su panel ve los pedidos, cuántos consultorios hay y cuántos usuarios tiene cada uno. Aprueba, rechaza o suspende (por ejemplo, si no pagó). No ve ninguna historia clínica: lo impiden las reglas de la base.',
+   ver:e => '<div class="pc"><h3 style="margin:4px 0 8px">Administración</h3><div class="datos"><div><small>ACTIVOS</small><b>' + e.activos + '</b></div><div><small>PEDIDOS</small><b>' + (e.pedido === 'pendiente' ? 1 : 0) + '</b></div><div><small>USUARIOS</small><b>' + e.usuarios + '</b></div></div><div class="tarjeta" style="margin-top:10px"><b>Dr. Juan Gómez</b> <span class="pill" style="--c:#9b2f5a">Nuevo</span><div class="nota">Dolor Rosario · MN 1111</div><button class="btn" data-t="aprobar">Aprobar</button></div></div>',
+   t:'aprobar', hacer:e => { e.pedido = 'aprobado'; e.activos++; e.usuarios++; }},
+  {cap:'El inicio', q:'med', titulo:'Su consultorio, listo',
+   texto:'Lo recibe un saludo con su nombre y los números del día. Cada tarjeta tiene su color según lo que representa: ámbar lo nuevo, rojo que late lo urgente, verde el seguimiento.',
+   ver:e => '<div class="pc">' + inicio(e) + '</div>'},
+  {cap:'Colores del consultorio', q:'med', titulo:'Elige la paleta de su consultorio',
+   texto:'En su inicial → Mi consultorio corrige el membrete y elige entre 9 paletas y 6 estilos de diseño (Suave, Cristal, Minimal, Neón, Editorial, Alto contraste): 54 combinaciones, con «Sorprendeme». Al tocar cambia toda la app; con Guardar queda para su equipo.',
+   ver:e => '<div class="pc"><div class="paletas"><span class="' + (e.paleta === 0 ? 'on' : '') + '"><i style="background:linear-gradient(90deg,#9b2f5a,#1d9e75)"></i>ALIVIA</span><span data-t="paleta" class="' + (e.paleta === 1 ? 'on' : '') + '"><i style="background:linear-gradient(90deg,#2e7de9,#9854f1)"></i>Tokyo Night</span><span><i style="background:linear-gradient(90deg,#5e81ac,#88c0d0)"></i>Nord</span></div><div class="hero" style="margin-top:10px;' + (e.paleta === 1 ? 'background:linear-gradient(135deg,#2e7de9,#9854f1)' : '') + '"><small>Así se ve</small><b>Dr. Juan Gómez</b></div></div>',
+   t:'paleta', hacer:e => { e.paleta = 1; }},
+  {cap:'El equipo', q:'med', titulo:'Invita al médico que lo derivó, como veedor',
+   texto:'En la historia del paciente, «Compartir con el médico que lo derivó» (o Equipo → Invitar a alguien). El veedor ve solo los pacientes que marcás, solo su seguimiento y evolución, sin cambiar nada, y por una hora desde que entra.',
+   ver:e => '<div class="pc"><div class="campo"><label>Nombre</label><div>Dr. Carlos Onco</div></div><div class="campo"><label>Rol</label><div><span class="pill" style="--c:#9b2f5a">Médico veedor</span> <span class="pill" style="--c:#8f7f8b">Secretaría</span></div></div><div class="tarjeta"><b>' + (e.codigo ? '✓ ' : '☐ ') + 'Pérez, Juan</b></div><button class="btn" data-t="codigo">Generar el código</button>' + (e.codigo ? '<div class="tarjeta" style="margin-top:8px;font-family:monospace;font-size:16px;text-align:center">VCSQ-2UCF-PBVA-JFGS</div>' : '') + '</div>',
+   t:'codigo', hacer:e => { e.codigo = true; }},
+  {cap:'El equipo', q:'inv', titulo:'El veedor mira, con su hora contada',
+   texto:'Entra con el código y ve solo a Pérez: su progresión del dolor, la medicación y la evolución. Arriba, hasta qué hora tiene acceso y una barra que se vacía. Al vencer se cierra solo; el titular le renueva otra hora desde Equipo.',
+   ver:() => '<div class="pc"><span class="pill" style="--c:#9b2f5a">Médico veedor · solo lectura</span><div style="text-align:right;font-weight:800;color:#9b2f5a;margin-top:6px">hasta las 11:54</div><div style="height:7px;border-radius:9px;background:#f1ebe8;overflow:hidden"><div style="height:100%;width:70%;background:var(--grad)"></div></div><div class="tarjeta" style="margin-top:10px"><b>Pérez, Juan</b><div class="graf"><svg viewBox="0 0 200 90"><polyline points="10,20 70,35 130,55 190,62" fill="none" stroke="#9b2f5a" stroke-width="3"/></svg></div></div><button class="btn fina" data-t="cerrarv">Cerrar sesión</button></div>',
+   t:'cerrarv', hacer:e => { e.usuarios++; }},
+  {cap:'Secretaría y agenda', q:'inv', titulo:'Una secretaría maneja la agenda',
+   texto:'La secretaría (una sola, habilitada hasta que el titular la quite o la pause) da turnos en los horarios que fijó el titular, confirma por WhatsApp con un toque y marca si llegó, se atendió o faltó. Así sale el ausentismo.',
+   ver:e => '<div class="pc"><div class="sol"><span>Lun 23</span><span>Mar 24</span><span class="on">Vie 27</span></div>' + (e.turno ? '<div class="tarjeta" style="border-left:5px solid #3b82c4"><b>09:20 · Juan Pérez</b><div class="nota">Control · confirmado</div></div>' : '<div class="tarjeta" style="border:1.5px dashed #0f8b8d" data-t="darturno"><b style="color:#0f8b8d">09:20</b> + Dar turno</div>') + '<div class="tarjeta"><b>09:40</b> <span class="nota">libre</span></div></div>',
+   t:e => e.turno ? null : 'darturno', hacer:e => { e.turno = 1; }},
+  {cap:'Secretaría y agenda', q:'sis', titulo:'La lista de mañana, por correo',
+   texto:'La noche anterior, al médico le llega un correo con los pacientes y horarios del día siguiente. Sale sola la primera vez que alguien usa la app desde las 18 h, o a mano desde la agenda. Solo nombres y horarios: lo clínico queda en la app.',
+   ver:() => '<div class="pc"><div class="tarjeta"><b>Tus pacientes de mañana</b><div class="nota">sábado 28 de noviembre · 3 turnos</div><p style="font-size:12px"><b style="color:#9b2f5a">09:00</b> Rosa Díaz<br><b style="color:#9b2f5a">09:20</b> Juan Pérez<br><b style="color:#9b2f5a">10:00</b> Ana Gómez</p></div></div>'},
+  {cap:'El paciente', q:'pac', titulo:'El paciente completa el glifario',
+   texto:'Desde el enlace o el QR del consultorio, el paciente describe su dolor sin tener que nombrarlo: una pregunta por vez, cada una con su color, y al tocar pasa sola a la siguiente. Al terminar, una lluvia de colores y su dibujo.',
+   ver:e => '<div class="pc"><div class="puntos" style="--g:#e8467c">' + [0,1,2,3,4,5,6].map(k => '<i class="' + (k < e.glifo ? 'h' : k === e.glifo ? 'a' : '') + '"></i>').join('') + '</div><div class="glifo" style="--g:' + ['#e8467c','#7c5cf0','#f08c1a'][Math.min(e.glifo,2)] + '"><small style="font-weight:800;color:var(--g)">' + (e.glifo + 1) + ' DE 7</small><h3 style="margin:2px 0">' + ['¿De qué color es?','¿Se mueve?','¿Cada cuánto aparece?'][Math.min(e.glifo,2)] + '</h3><div class="op" data-t="opcion">' + ['Rojo encendido','Late, va y viene','Varias veces por día'][Math.min(e.glifo,2)] + '</div><div class="op">' + ['Azul eléctrico','Está siempre quieto','Siempre'][Math.min(e.glifo,2)] + '</div></div></div>',
+   t:'opcion', hacer:e => { e.glifo++; }},
+  {cap:'El paciente', q:'pac', titulo:'Y marca dónde le duele',
+   texto:'El mapa del cuerpo muestra la figura de mujer o de varón según el sexo que cargó, automáticamente. Cabeza y cuello usan un dibujo único.',
+   ver:() => '<div class="pc" style="text-align:center"><div class="tarjeta"><b>Mapa del dolor</b><div class="nota">Mujer · según el sexo cargado</div><svg viewBox="0 0 100 200" width="120" style="margin-top:8px"><circle cx="50" cy="22" r="14" fill="none" stroke="#5c4c58" stroke-width="2"/><path d="M30 40 Q50 34 70 40 L74 110 Q60 116 50 112 Q40 116 26 110 Z M34 112 L38 190 M66 112 L62 190" fill="none" stroke="#5c4c58" stroke-width="2"/><circle cx="58" cy="100" r="9" fill="#dc3545" opacity=".8"/></svg></div><button class="btn" data-t="enviarc">Enviar el cuestionario</button></div>',
+   t:'enviarc', hacer:e => { e.precargas = 1; }},
+  {cap:'La consulta', q:'med', titulo:'Llega como precargado',
+   texto:'En el inicio aparece la tarjeta ámbar con la campanita: hay un cuestionario nuevo para tomar en consulta.',
+   ver:e => '<div class="pc">' + inicio(e) + '</div>', t:'precargados', hacer:e => { e.precargas = 0; e.pacientes++; }},
+  {cap:'La historia clínica', q:'med', titulo:'Cada ventana con su color',
+   texto:'La historia se abre en ventanas: las anteriores quedan como lomos a la izquierda, igual que en ASHA. Cada ventana tiene su color e ícono (azul la filiación, coral el dolor, violeta las escalas) y una barra que se llena a medida que se completa, con una tilde verde en cada casillero.',
+   ver:e => '<div class="pc"><div class="lomos"><span>ALIVIA</span><span>Historia</span></div><div class="vent" style="--c:#3b82c4"><header><i></i><div><b>Filiación</b><small>' + e.fil + '% completo</small></div><span class="av" style="width:' + e.fil + '%"></span></header><div class="cu"><div class="campo"><label>Apellido <span class="ok">' + (e.fil ? '✓' : '') + '</span></label><div>' + (e.fil ? 'Pérez' : '') + '</div></div><div class="campo"><label>Documento</label><div data-t="completar">' + (e.fil ? '30111222' : 'tocá para completar') + '</div></div></div></div></div>',
+   t:'completar', hacer:e => { e.fil = 60; }},
+  {cap:'Interacciones', q:'sis', titulo:'Una interacción grave suena y se ve',
+   texto:'Al cargar tramadol a un paciente que toma sertralina, ALIVIA suena y muestra la alerta en grande con qué hacer. El médico la da por vista y queda registrado quién y cuándo; no vuelve a saltar. Revisa también la «otra medicación» del paciente.',
+   ver:e => '<div class="pc"><div class="vent" style="--c:#e07a1f"><header><i></i><div><b>Medicación</b></div></header><div class="cu"><div class="tarjeta" style="border-left:4px solid #d0435f"><span class="pill" style="--c:#d0435f">Opioide</span><b style="display:block;margin-top:4px">Tramadol 50 mg c/8 h</b></div><div class="tarjeta" style="border-left:4px solid #3b82c4"><span class="pill" style="--c:#3b82c4">No opioide</span><b style="display:block;margin-top:4px">Paracetamol 1 g c/8 h</b></div></div></div>' + (e.alarma === 1 ? '<div class="alarma"><div><div class="ex">!</div><b>Interacción grave</b><p style="font-size:12px">Tramadol + sertralina: síndrome serotoninérgico.</p><button class="btn" data-t="entendido" style="background:#dc3545">Entendido, lo tengo en cuenta</button></div></div>' : '') + '</div>',
+   t:e => e.alarma === 1 ? 'entendido' : null, alEntrar:(e, rebob) => { if (!e.alarma) { e.alarma = 1; if (!rebob) pitar(); } }, hacer:e => { e.alarma = 2; }},
+  {cap:'Seguimiento', q:'med', titulo:'Marcar para seguir la progresión',
+   texto:'Con «Marcar para seguimiento», en cada consulta se arma sola la evolución del dolor: el gráfico, inicio y ahora, el alivio contra el inicio (30 % o más es respuesta clínica), el cambio contra el control anterior y la tendencia.',
+   ver:e => '<div class="pc">' + (e.marcado ? '<div class="tarjeta"><b>Progresión del dolor</b> <span class="pill">↘ Mejorando</span><div class="graf"><svg viewBox="0 0 200 90"><polyline points="10,20 70,35 130,55 190,62" fill="none" stroke="#9b2f5a" stroke-width="3"/><circle cx="10" cy="20" r="5" fill="#dc3545"/><circle cx="190" cy="62" r="5" fill="#1d9e75"/></svg></div><div class="datos"><div><small>INICIO</small><b>8</b></div><div><small>AHORA</small><b style="color:#1d9e75">4</b></div><div><small>ALIVIO</small><b style="color:#1d9e75">+50%</b></div></div></div>' : '<button class="btn suave" data-t="seguir">☆ Marcar para seguimiento de la progresión</button>') + '</div>',
+   t:e => e.marcado ? null : 'seguir', hacer:e => { e.marcado = 1; e.seg++; }},
+  {cap:'Dolor agudo', q:'med', titulo:'Causas quirúrgicas y médicas',
+   texto:'Dolor agudo tiene dos solapas: los esquemas quirúrgicos y las causas médicas (herpes zóster, cólico renal, gota, migraña en la guardia, crisis vaso-oclusiva, fracturas, quemaduras y más), con dosis verificadas en guías y la fuente.',
+   ver:e => '<div class="pc"><div class="sol"><span class="' + (e.sol ? '' : 'on') + '">Quirúrgico 7</span><span class="' + (e.sol ? 'on' : '') + '" data-t="medicas">Causas médicas 11</span></div>' + (e.sol ? ['Herpes zóster agudo','Cólico renal','Crisis de gota','Migraña en la guardia'] : ['Cirugía torácica','Cirugía abdominal mayor','Cesárea','Cirugía de columna']).map(x => '<div class="tarjeta"><b>' + x + '</b></div>').join('') + '</div>',
+   t:'medicas', hacer:e => { e.sol = 1; }},
+  {cap:'Borrado', q:'med', titulo:'Un borrado se puede deshacer por 10 minutos',
+   texto:'Borrar una historia no es instantáneo: queda programado por 10 minutos. El aviso se va llenando de color a medida que pasa el tiempo y, al llegar al 100 %, se borra. Hasta entonces, «Cancelar el borrado» la deja como estaba. (Acá el tiempo va acelerado.)',
+   ver:e => '<div class="pc"><div class="llena" id="llena"><b>1 historia con borrado programado</b><p style="margin:4px 0 0;font-size:12px">Pérez — se borra a las 15:42</p></div><button class="btn fina" data-t="cancelar">Cancelar el borrado</button></div>',
+   alEntrar:(e, rebob) => { if (!rebob) llenar(); }, t:'cancelar'},
+  {cap:'Suspensión', q:'adm', titulo:'Suspender sin dejar a nadie sin sus datos',
+   texto:'Si un consultorio no paga, el administrador lo suspende. El equipo sigue viendo todo y puede bajar la copia de seguridad, pero no se guardan cambios y el portal deja de recibir cuestionarios. Se reactiva al instante.',
+   ver:e => '<div class="pc"><div class="tarjeta"><b>Dolor Rosario</b> <span class="pill" style="--c:' + (e.susp ? '#dc3545' : '#1d9e75') + '">' + (e.susp ? 'Suspendido' : 'Activo') + '</span><div class="nota">2 usuarios: 1 titular, 1 médico</div><button class="btn ' + (e.susp ? '' : 'fina') + '" data-t="susp">' + (e.susp ? 'Reactivar' : 'Suspender') + '</button></div></div>',
+   t:'susp', hacer:e => { e.susp = !e.susp; }},
+  {cap:'Fin', q:'sis', titulo:'¡Listo!',
+   texto:'Ese es el recorrido completo. Podés volver a cualquier capítulo desde el mapa. Ante cualquier duda, el Manual de uso tiene el detalle de cada pantalla.',
+   ver:() => '<div class="pc" style="text-align:center;padding-top:90px"><div style="font-size:48px">💗</div><h2>¡Gracias!</h2><p style="color:#8f7f8b">ALIVIA · Medicina del Dolor</p></div>'}
+];
+
+let paso = 0;
+try { paso = Math.min(PASOS.length - 1, Number(localStorage.getItem('alivia_manual_paso')) || 0); } catch (e) {}
+
+function estadoEn(n) {
+  const e = {turno:0, pedido:'', activos:3, usuarios:7, pacientes:12, seg:4, precargas:0, paleta:0, codigo:false, glifo:0, fil:0, alarma:0, sol:0, susp:false};
+  for (let k = 0; k < n; k++) {
+    const p = PASOS[k];
+    if (p.alEntrar) p.alEntrar(e, true);
+    if (p.hacer) {
+      p.hacer(e);
+      if (p.cap === 'El paciente' && p.t === 'opcion') { while (e.glifo < 7) e.glifo++; }
+    }
+  }
+  return e;
+}
+let E = estadoEn(paso);
+
+function objetivo(p) { return typeof p.t === 'function' ? p.t(E) : p.t; }
+
+function pintar() {
+  const p = PASOS[paso];
+  const caps = [];
+  PASOS.forEach((x, i) => { if (!caps.find(c => c.t === x.cap)) caps.push({t:x.cap, i}); });
+  $('#mapa').innerHTML = caps.map((c, k) => {
+    const sig = caps[k + 1] ? caps[k + 1].i : PASOS.length;
+    const est = paso >= sig ? 'hecho' : (paso >= c.i ? 'on' : '');
+    return '<button class="cap ' + est + '" data-ir="' + c.i + '"><i>' + (est === 'hecho' ? '✓' : k + 1) + '</i><span>' + c.t + '</span></button>';
+  }).join('');
+  $('#barra').style.width = Math.round(100 * paso / (PASOS.length - 1)) + '%';
+  const r = ROL[p.q];
+  const t = objetivo(p);
+  $('#relato').innerHTML = '<span class="quien" style="--q:' + r[1] + '">' + r[0] + '</span><h2>' + p.titulo + '</h2><p>' + p.texto + '</p>' +
+    (t ? '<div class="toca"><span>👉</span> Tocá lo que está marcado en el teléfono</div>' : '') +
+    '<div class="nav"><button id="ant"' + (paso ? '' : ' disabled') + '>← Anterior</button><button class="sig" id="sig">' +
+    (paso === PASOS.length - 1 ? 'Volver al inicio' : 'Siguiente →') + '</button></div>';
+  $('#pant').innerHTML = '<div class="barra"><b>ALIVIA</b><em>DJ</em></div>' + p.ver(E);
+  if (t) { const n = $('#pant [data-t="' + t + '"]'); if (n) n.classList.add('foco'); }
+  try { localStorage.setItem('alivia_manual_paso', paso); } catch (e) {}
+}
+
+function ir(n) {
+  paso = Math.max(0, Math.min(PASOS.length - 1, n));
+  E = estadoEn(paso);
+  pintar();
+  const p = PASOS[paso];
+  if (p.alEntrar) { p.alEntrar(E); pintar(); }
+}
+
+document.addEventListener('click', ev => {
+  const c = ev.target.closest('[data-ir]'); if (c) return ir(Number(c.dataset.ir));
+  if (ev.target.closest('#sig')) return ir(paso === PASOS.length - 1 ? 0 : paso + 1);
+  if (ev.target.closest('#ant')) return ir(paso - 1);
+  const t = ev.target.closest('#pant [data-t]');
+  if (t) {
+    const p = PASOS[paso];
+    if (t.dataset.t !== objetivo(p)) return;
+    if (p.hacer) p.hacer(E);
+    aviso('¡Bien!');
+    if (p.t === 'opcion' && E.glifo < 7) { pintar(); return; }
+    if (typeof p.t === 'function' && p.t(E)) { pintar(); return; }
+    if (typeof p.t === 'function' && !p.t(E)) { pintar(); setTimeout(() => ir(paso + 1), 900); return; }
+    setTimeout(() => ir(paso + 1), 450);
+  }
+});
+
+let relojLlena = null;
+function llenar() {
+  clearInterval(relojLlena);
+  let v = 0;
+  relojLlena = setInterval(() => {
+    const n = document.getElementById('llena');
+    if (!n || PASOS[paso].cap !== 'Borrado') { clearInterval(relojLlena); return; }
+    v = Math.min(1, v + 0.01);
+    n.style.setProperty('--p', v);
+    if (v >= 1) { clearInterval(relojLlena); n.innerHTML = '<b>Se borró la historia de Pérez</b>'; }
+  }, 100);
+}
+
+let audio = null;
+function pitar() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = audio.currentTime + .02;
+    [[880, 0, .16], [660, .2, .22]].forEach(([f, d, dur]) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = f; g.gain.setValueAtTime(0, t0 + d);
+      g.gain.linearRampToValueAtTime(.2, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + d + dur);
+      o.connect(g).connect(audio.destination); o.start(t0 + d); o.stop(t0 + d + dur + .05);
+    });
+  } catch (e) {}
+}
+
+function aviso(t) {
+  const n = $('#toast'); n.textContent = t; n.classList.add('ver');
+  clearTimeout(aviso.r); aviso.r = setTimeout(() => n.classList.remove('ver'), 900);
+}
+
+$('#tema').onclick = () => {
+  const r = document.documentElement;
+  const osc = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = osc ? 'light' : 'dark';
+};
+$('#volver').onclick = () => {
+  if (window.opener && !window.opener.closed) { window.close(); return; }
+  location.href = '../';
+};
+ir(paso);
+</script>
+</body>
+</html>
