@@ -90,6 +90,7 @@ section > h2{font-size:clamp(24px, 3.2vw, 32px); margin:6px 0 18px}
 .seguro div{border:1px solid var(--line); border-radius:16px; padding:14px 16px; background:var(--surface)}
 .seguro b{display:block; margin-bottom:2px}
 .seguro p{color:var(--ink-2); font-size:15px}
+.seguro div:last-child:nth-child(odd){grid-column:1/-1}
 
 /* --- precios --- */
 .planes{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; align-items:stretch}
@@ -219,7 +220,8 @@ footer{margin-top:22px; font-size:12.5px; color:var(--ink-3)}
     <div class="seguro">
       <div><b>Solo tu equipo ve tus pacientes</b><p>Ningún otro consultorio, y tampoco el administrador de ALIVIA. Lo exigen las reglas de la base de datos, no solo la pantalla.</p></div>
       <div><b>Vos decidís quién entra</b><p>Invitás con un código de un solo uso, pausás o quitás a cualquiera de tu equipo con un toque.</p></div>
-      <div><b>Tu información es tuya</b><p>Bajás la copia completa cuando quieras. Si el servicio se suspende, seguís viendo todo y podés llevártela.</p></div>
+      <div><b>Tu información es tuya</b><p>Bajás tu «Copia de seguridad» cuando quieras: un archivo con todo, que se abre con ALIVIA. Y cada historia se imprime o se guarda en PDF.</p></div>
+      <div><b>Si dejás de usar ALIVIA</b><p>El consultorio se suspende y seguís viendo todo para llevártelo: la copia y los PDF de cada paciente los bajás vos, porque nadie más puede leerlos, ni el administrador. Nada se envía solo.</p></div>
       <div><b>Funciona sin internet</b><p>Si se corta la conexión en la consulta, seguís trabajando y se sincroniza sola al volver.</p></div>
     </div>
   </section>
@@ -233,16 +235,16 @@ footer{margin-top:22px; font-size:12.5px; color:var(--ink-3)}
         <div class="precio">USD 0 <small>· 30 días</small></div>
         <p>Usala completa con tus pacientes reales antes de decidir. Sin tarjeta.</p>
       </div>
-      <div class="plan dest">
-        <span class="cinta">Recomendado</span>
+      <div class="plan">
         <h3>Mensual</h3>
         <div class="precio">USD 49 <small>/ mes</small></div>
         <p>Titular, secretaría y médicos veedores sin límite. Cancelás cuando quieras.</p>
       </div>
-      <div class="plan">
+      <div class="plan dest">
+        <span class="cinta">Recomendado</span>
         <h3>Anual</h3>
         <div class="precio">USD 490 <small>/ año</small></div>
-        <p>Pagás 10 meses y usás 12: te ahorrás USD 98.</p>
+        <p>Pagás 10 meses y usás 12: te ahorrás USD 98. Todo el equipo incluido.</p>
       </div>
     </div>
     <div class="incluye">

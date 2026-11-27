@@ -238,7 +238,7 @@ const PASOS = [
    ver:e => '<div class="pc"><div class="llena" id="llena"><b>1 historia con borrado programado</b><p style="margin:4px 0 0;font-size:12px">Pérez — se borra a las 15:42</p></div><button class="btn fina" data-t="cancelar">Cancelar el borrado</button></div>',
    alEntrar:(e, rebob) => { if (!rebob) llenar(); }, t:'cancelar'},
   {cap:'Suspensión', q:'adm', titulo:'Suspender sin dejar a nadie sin sus datos',
-   texto:'Si un consultorio no paga, el administrador lo suspende. El equipo sigue viendo todo y puede bajar la copia de seguridad, pero no se guardan cambios y el portal deja de recibir cuestionarios. Se reactiva al instante.',
+   texto:'Si un consultorio no paga, el administrador lo suspende. El equipo sigue viendo todo, pero no se guardan cambios y el portal deja de recibir cuestionarios. Nada se le envía solo: el médico baja él mismo su «Copia de seguridad» (un archivo con todo, que se abre con ALIVIA) e imprime o guarda en PDF la historia de cada paciente. El administrador no puede ver ni bajar sus pacientes: las reglas lo impiden. Se reactiva al instante. Si no vuelve, se inicia la baja: le llega un correo con 30 días para bajar todo y recién después se puede eliminar.',
    ver:e => '<div class="pc"><div class="tarjeta"><b>Dolor Rosario</b> <span class="pill" style="--c:' + (e.susp ? '#dc3545' : '#1d9e75') + '">' + (e.susp ? 'Suspendido' : 'Activo') + '</span><div class="nota">2 usuarios: 1 titular, 1 médico</div><button class="btn ' + (e.susp ? '' : 'fina') + '" data-t="susp">' + (e.susp ? 'Reactivar' : 'Suspender') + '</button></div></div>',
    t:'susp', hacer:e => { e.susp = !e.susp; }},
   {cap:'Fin', q:'sis', titulo:'¡Listo!',
