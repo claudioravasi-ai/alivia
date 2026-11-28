@@ -119,6 +119,58 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 @keyframes borde{50%{box-shadow:0 0 0 10px rgba(220,53,69,.25)}}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(80px);background:#1d9e75;color:#fff;font-weight:700;padding:10px 16px;border-radius:14px;transition:transform .35s var(--res);z-index:50}
 .toast.ver{transform:translateX(-50%)}
+
+/* --- portada del manual: la primera vista tiene que entrar por los ojos --- */
+.relato.portada{position:relative;isolation:isolate;overflow:hidden;overflow:clip;color:#fff;padding:30px 28px;border-radius:28px;
+  background:linear-gradient(140deg,#2a0f22 0%,#4a1535 40%,#3a1748 75%,#1c1230 100%);box-shadow:0 30px 60px -30px rgba(60,20,40,.7)}
+.relato.portada::before{content:"";position:absolute;inset:-30%;z-index:-1;opacity:.75;animation:gira 22s linear infinite;
+  background:radial-gradient(closest-side at 25% 30%,rgba(232,70,124,.55),transparent),radial-gradient(closest-side at 80% 75%,rgba(29,158,117,.5),transparent),radial-gradient(closest-side at 65% 10%,rgba(124,92,240,.45),transparent)}
+.relato.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px) 0 0/20px 20px;
+  -webkit-mask:linear-gradient(100deg,transparent 20%,#000);mask:linear-gradient(100deg,transparent 20%,#000)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.p-marca{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.p-marca svg{width:40px;height:40px;animation:latido 2.8s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(232,70,124,.5))}
+.p-marca b{font-size:1.2rem;letter-spacing:.16em;font-weight:900}
+.p-eyebrow{font-size:.75rem!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffb3cf!important;margin:0!important}
+.relato.portada h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.04;margin:8px 0 14px;letter-spacing:-.03em}
+.relato.portada h2 em{font-style:normal;background:linear-gradient(90deg,#ff9fc4,#c7a6ff 50%,#7ff0c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.relato.portada p{color:rgba(255,255,255,.82);font-size:1.02rem}
+.p-datos{list-style:none;padding:0;margin:18px 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.p-datos li{border-radius:16px;padding:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:.8rem;color:rgba(255,255,255,.8)}
+.p-datos b{display:block;font-size:1.7rem;color:#fff;line-height:1.1}
+.relato.portada .nav .sig{background:#fff;color:#6d1f40;font-size:1rem;padding:14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+/* el teléfono: marco con brillo, isla y una flotación suave */
+.tel{background:linear-gradient(160deg,#3b2a35,#120c10);border-radius:46px;padding:11px;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.1) inset,0 40px 70px -30px rgba(60,20,40,.7),0 0 70px -20px rgba(232,70,124,.45)}
+.tel::before{content:"";position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:20px;background:#0a0709;z-index:3}
+.pant{border-radius:36px}
+.pant .barra{padding-top:44px}
+.bienv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:24px;color:#fff;text-align:center;
+  background:linear-gradient(150deg,#a8325f,#7e2a63 55%,#3a1748);overflow:hidden;isolation:isolate}
+.bienv-luz{position:absolute;inset:-40%;z-index:-1;opacity:.6;animation:gira 16s linear infinite;
+  background:radial-gradient(closest-side at 30% 30%,rgba(255,255,255,.3),transparent),radial-gradient(closest-side at 70% 70%,rgba(29,158,117,.6),transparent)}
+.bienv svg{animation:latido 2.8s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
+.bienv h2{margin:10px 0 0;letter-spacing:.16em;font-size:24px}
+.bienv p{margin:0 0 22px;opacity:.85}
+.bienv .btn{background:#fff;color:#6d1f40;max-width:230px}
+.hero{display:flex;gap:8px;align-items:center;padding:14px}
+.hero small{font-size:9px;letter-spacing:.08em;font-weight:700}
+.hero .chip.ambar{background:rgba(255,196,64,.35)}
+.hero-pulso{position:absolute;left:0;right:0;bottom:6px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);
+  background-size:40% 100%;background-repeat:no-repeat;animation:barre 2.8s linear infinite;opacity:.6}
+@keyframes barre{from{background-position:-40% 0}to{background-position:140% 0}}
+.anillo{flex:none;width:60px;height:60px;position:relative}
+.anillo svg{width:60px;height:60px;transform:rotate(-90deg)}
+.anillo circle{fill:none;stroke-width:7}
+.anillo .f{stroke:rgba(255,255,255,.2)} .anillo .a{stroke:#7ff0c8;stroke-linecap:round;stroke-dasharray:170;stroke-dashoffset:170;animation:llena 1.4s ease forwards .3s}
+@keyframes llena{to{stroke-dashoffset:85}}
+.anillo span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:14px}
+.tj{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,#fff),#fff 65%)}
+.tj.nuevo{box-shadow:0 0 0 1.5px var(--c),0 4px 12px -6px rgba(60,20,40,.2)}
+.tj.nuevo i{animation:campana 2.4s ease-in-out infinite}
+@keyframes campana{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(14deg)}80%{transform:rotate(-12deg)}90%{transform:rotate(6deg)}}
+@media (max-width:760px){.relato.portada{padding:24px 20px}.p-datos b{font-size:1.35rem}}
+@media (max-width:460px){.top .prog{display:none}.marca{flex:1}}
 @media (max-width:980px){.escena{grid-template-columns:1fr}.tel{position:static;margin:0 auto}}
 @media (max-width:760px){.cuerpo{grid-template-columns:1fr}.mapa{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
   .cap{flex:none}.cap span{display:none}.marca small{display:none}}
@@ -158,20 +210,22 @@ const ROL = {med:['Médico titular','#9b2f5a'], adm:['Administrador','#5b2f6e'],
              pac:['Paciente','#1d9e75'], sis:['ALIVIA','#d4920f']};
 
 function inicio(e) {
-  return '<div class="hero"><small>Viernes, 20 de noviembre</small><b>Buenas tardes,<br>Dr. Juan Gómez</b>' +
+  const tj = (c, n, t, k) => '<div class="tj" style="--c:' + c + '"' + (k ? ' data-t="' + k + '"' : '') + '><i></i><div class="n">' + n + '</div><b>' + t + '</b></div>';
+  return '<div class="hero"><div class="hero-pulso"></div><div style="flex:1"><small>SÁBADO 28 DE NOVIEMBRE</small><b>Buenas tardes,<br>Dr. Juan Gómez</b>' +
     '<span class="chip">' + e.pacientes + ' pacientes</span><span class="chip">' + e.seg + ' en seguimiento</span>' +
-    (e.precargas ? '<span class="chip">1 cuestionario nuevo</span>' : '') + '</div>' +
+    (e.precargas ? '<span class="chip ambar">1 cuestionario nuevo</span>' : '') + '</div>' +
+    (e.seg ? '<div class="anillo"><svg viewBox="0 0 64 64"><circle class="f" cx="32" cy="32" r="27"/><circle class="a" cx="32" cy="32" r="27"/></svg><span>50%</span></div>' : '') + '</div>' +
     '<div class="grid">' +
-    '<div class="tj" style="--c:#d4920f"' + (e.precargas ? ' data-t="precargados"' : '') + '><i></i><div class="n">' + e.precargas + '</div><b>Precargados</b></div>' +
-    '<div class="tj" style="--c:#9b2f5a" data-t="pacientes"><i></i><div class="n">' + e.pacientes + '</div><b>Pacientes</b></div>' +
-    '<div class="tj" style="--c:#1d9e75"><i></i><div class="n">' + e.seg + '</div><b>En seguimiento</b></div>' +
-    '<div class="tj" style="--c:#dc3545" data-t="agudo"><i></i><div class="n">0</div><b>Dolor agudo</b></div></div>';
+    tj('#d4920f', e.precargas, 'Precargados', e.precargas ? 'precargados' : '').replace('class="tj"', 'class="tj' + (e.precargas ? ' nuevo' : '') + '"') +
+    tj('#9b2f5a', e.pacientes, 'Pacientes', 'pacientes') +
+    tj('#1d9e75', e.seg, 'En seguimiento') +
+    tj('#dc3545', 0, 'Dolor agudo', 'agudo') + '</div>';
 }
 
 const PASOS = [
   {cap:'Bienvenida', q:'sis', titulo:'Esto es ALIVIA',
    texto:'Una historia clínica de dolor para muchos consultorios. Cada médico tiene el suyo, con sus pacientes y su equipo, y nadie ve los de otro. Este manual recorre todo con un ejemplo. Nada de lo que toques acá cambia datos reales.',
-   ver:() => '<div class="pc" style="text-align:center;padding-top:80px"><svg viewBox="10 14 80 74" width="90"><path d="M50 82 C20 62 16 40 30 28 C40 20 50 28 50 36 C50 28 60 20 70 28 C84 40 80 62 50 82 Z" fill="none" stroke="#993556" stroke-width="6"/><path d="M35 50 Q50 64 65 50" fill="none" stroke="#1D9E75" stroke-width="6" stroke-linecap="round"/></svg><h2 style="letter-spacing:.12em;margin:8px 0 2px">ALIVIA</h2><div style="color:#8f7f8b">Medicina del Dolor</div><button class="btn" data-t="empezar" style="margin-top:30px">Empezar el recorrido</button></div>',
+   ver:() => '<div class="bienv"><div class="bienv-luz"></div><svg viewBox="10 14 80 74" width="96"><path d="M50 82 C20 62 16 40 30 28 C40 20 50 28 50 36 C50 28 60 20 70 28 C84 40 80 62 50 82 Z" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M35 50 Q50 64 65 50" fill="none" stroke="#7ff0c8" stroke-width="6" stroke-linecap="round"/></svg><h2>ALIVIA</h2><p>Medicina del Dolor</p><button class="btn" data-t="empezar">Empezar el recorrido</button></div>',
    t:'empezar'},
   {cap:'Pedir el consultorio', q:'med', titulo:'Un médico pide su consultorio',
    texto:'En la entrada toca «Quiero mi propio consultorio» y completa su nombre, matrícula, el nombre del consultorio, ciudad y WhatsApp. Esos datos van al membrete de sus informes.',
@@ -185,14 +239,14 @@ const PASOS = [
    ver:e => '<div class="pc"><h3 style="margin:4px 0 8px">Administración</h3><div class="datos"><div><small>ACTIVOS</small><b>' + e.activos + '</b></div><div><small>PEDIDOS</small><b>' + (e.pedido === 'pendiente' ? 1 : 0) + '</b></div><div><small>USUARIOS</small><b>' + e.usuarios + '</b></div></div><div class="tarjeta" style="margin-top:10px"><b>Dr. Juan Gómez</b> <span class="pill" style="--c:#9b2f5a">Nuevo</span><div class="nota">Dolor Rosario · MN 1111</div><button class="btn" data-t="aprobar">Aprobar</button></div></div>',
    t:'aprobar', hacer:e => { e.pedido = 'aprobado'; e.activos++; e.usuarios++; }},
   {cap:'El inicio', q:'med', titulo:'Su consultorio, listo',
-   texto:'Lo recibe un saludo con su nombre y los números del día. Cada tarjeta tiene su color según lo que representa: ámbar lo nuevo, rojo que late lo urgente, verde el seguimiento.',
+   texto:'Lo recibe un saludo con su nombre, los números del día y un anillo con cuántos de sus pacientes en seguimiento mejoraron 30 % o más. La primera vez, con el consultorio vacío, aparecen «Tus primeros pasos»: mirarla con pacientes de ejemplo, pegar el QR y ponerle su sello. Cada tarjeta tiene su color: ámbar lo nuevo, rojo que late lo urgente, verde el seguimiento.',
    ver:e => '<div class="pc">' + inicio(e) + '</div>'},
   {cap:'Colores del consultorio', q:'med', titulo:'Elige la paleta de su consultorio',
    texto:'En su inicial → Mi consultorio corrige el membrete y elige entre 9 paletas y 6 estilos de diseño (Suave, Cristal, Minimal, Neón, Editorial, Alto contraste): 54 combinaciones, con «Sorprendeme». Al tocar cambia toda la app; con Guardar queda para su equipo.',
    ver:e => '<div class="pc"><div class="paletas"><span class="' + (e.paleta === 0 ? 'on' : '') + '"><i style="background:linear-gradient(90deg,#9b2f5a,#1d9e75)"></i>ALIVIA</span><span data-t="paleta" class="' + (e.paleta === 1 ? 'on' : '') + '"><i style="background:linear-gradient(90deg,#2e7de9,#9854f1)"></i>Tokyo Night</span><span><i style="background:linear-gradient(90deg,#5e81ac,#88c0d0)"></i>Nord</span></div><div class="hero" style="margin-top:10px;' + (e.paleta === 1 ? 'background:linear-gradient(135deg,#2e7de9,#9854f1)' : '') + '"><small>Así se ve</small><b>Dr. Juan Gómez</b></div></div>',
    t:'paleta', hacer:e => { e.paleta = 1; }},
   {cap:'El equipo', q:'med', titulo:'Invita al médico que lo derivó, como veedor',
-   texto:'En la historia del paciente, «Compartir con el médico que lo derivó» (o Equipo → Invitar a alguien). El veedor ve solo los pacientes que marcás, solo su seguimiento y evolución, sin cambiar nada, y por una hora desde que entra.',
+   texto:'En la historia del paciente, «Compartir con el médico que lo derivó» (o Equipo → Invitar a alguien). Marcás qué pacientes ve: al invitarlo, en la lista con buscador; después, en Equipo → «Elegir sus pacientes», o desde la historia de cada paciente tocando su nombre. Ve solo el seguimiento y la evolución, sin cambiar nada, y por una hora desde que entra.',
    ver:e => '<div class="pc"><div class="campo"><label>Nombre</label><div>Dr. Carlos Onco</div></div><div class="campo"><label>Rol</label><div><span class="pill" style="--c:#9b2f5a">Médico veedor</span> <span class="pill" style="--c:#8f7f8b">Secretaría</span></div></div><div class="tarjeta"><b>' + (e.codigo ? '✓ ' : '☐ ') + 'Pérez, Juan</b></div><button class="btn" data-t="codigo">Generar el código</button>' + (e.codigo ? '<div class="tarjeta" style="margin-top:8px;font-family:monospace;font-size:16px;text-align:center">VCSQ-2UCF-PBVA-JFGS</div>' : '') + '</div>',
    t:'codigo', hacer:e => { e.codigo = true; }},
   {cap:'El equipo', q:'inv', titulo:'El veedor mira, con su hora contada',
@@ -277,6 +331,17 @@ function pintar() {
   $('#barra').style.width = Math.round(100 * paso / (PASOS.length - 1)) + '%';
   const r = ROL[p.q];
   const t = objetivo(p);
+  $('#relato').classList.toggle('portada', paso === 0);
+  if (paso === 0) {
+    $('#relato').innerHTML = '<div class="p-marca"><svg viewBox="10 14 80 74" aria-hidden="true"><path d="M50 82 C20 62 16 40 30 28 C40 20 50 28 50 36 C50 28 60 20 70 28 C84 40 80 62 50 82 Z" fill="none" stroke="#ff8fb8" stroke-width="7" stroke-linejoin="round"/><path d="M35 50 Q50 64 65 50" fill="none" stroke="#7ff0c8" stroke-width="7" stroke-linecap="round"/></svg><b>ALIVIA</b></div>' +
+      '<p class="p-eyebrow">Manual interactivo</p><h2>Tu consultorio de dolor, <em>en un recorrido</em>.</h2><p>' + p.texto + '</p>' +
+      '<ul class="p-datos"><li><b>' + caps.length + '</b> capítulos</li><li><b>' + PASOS.length + '</b> pasos que se tocan</li><li><b>0</b> datos reales</li></ul>' +
+      '<div class="nav"><button class="sig" id="sig">Empezar el recorrido →</button></div>';
+    $('#pant').innerHTML = '<div class="barra"><b>ALIVIA</b><em>DJ</em></div>' + p.ver(E);
+    if (t) { const n = $('#pant [data-t="' + t + '"]'); if (n) n.classList.add('foco'); }
+    try { localStorage.setItem('alivia_manual_paso', paso); } catch (e) {}
+    return;
+  }
   $('#relato').innerHTML = '<span class="quien" style="--q:' + r[1] + '">' + r[0] + '</span><h2>' + p.titulo + '</h2><p>' + p.texto + '</p>' +
     (t ? '<div class="toca"><span>👉</span> Tocá lo que está marcado en el teléfono</div>' : '') +
     '<div class="nav"><button id="ant"' + (paso ? '' : ' disabled') + '>← Anterior</button><button class="sig" id="sig">' +
